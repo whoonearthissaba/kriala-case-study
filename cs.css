@@ -38,7 +38,11 @@ a:hover { color: var(--green); }
 .top__in { display: flex; align-items: center; gap: 14px; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: .02em; min-height: 44px; }
 .brand img { width: 40px; height: 40px; border-radius: 10px; }
-html:not(.ready) #main > :not(noscript) { visibility: hidden; }
+html:not(.ready) #main > :not(noscript):not(.pre) { visibility: hidden; }
+.pre { display: none; }
+html[lang=ka]:not(.ready) .pre[data-l=ka], html[lang=en]:not(.ready) .pre[data-l=en], html[lang=ru]:not(.ready) .pre[data-l=ru] { display: block; }
+/* only lay out chapters near the screen: big speed-up on phones */
+#main > .ch ~ .ch { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 .brand small { display: block; font: 500 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .brand b { display: block; font: 600 15px/1.2 var(--serif); }
 .chnav { margin-left: auto; position: relative; }
@@ -238,6 +242,7 @@ html.js [data-rv].in { opacity: 1; transform: none; }
 
 /* print / PDF: light, no chrome, cards never cut */
 @media print {
+  #main > .ch ~ .ch { content-visibility: visible; }
   html, html[data-theme="dark"] { --bg: #fff; --bg-2: #F7F5F0; --card: #fff; --ink: #0B1F33; --ink-2: #33475B; --muted: #55657A; --line: #E2DCD0; --green: #197A55; --green-l: #E3F3EA; --shadow: none; color-scheme: light; }
   body { font-size: 11pt; }
   .top, .progress, .skip, .device, .no-print, .ba input, .ba__bar, .hero__art .float { display: none !important; }
