@@ -57,7 +57,20 @@
     root.lang = lang;
     d.title = L.meta.title;
     var md = d.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', L.meta.desc);
-    d.getElementById('main').innerHTML = expand(L.body);
+    var main = d.getElementById('main'), raw = L.body, parts = null, chunked = false;
+    var pre = main.querySelector('.pre[data-l="' + lang + '"]');
+    var hs = raw.indexOf('<section class="hero'), he = raw.indexOf('</section>', hs);
+    if (pre && hs >= 0 && he > hs) {
+      // first visit: keep the ready-made opening section (already on screen) and add the rest after it
+      main.querySelectorAll('.pre').forEach(function (p) { if (p !== pre) p.remove(); });
+      var hero = pre.querySelector('.hero'); if (hero) hero.id = 'top';
+      pre.querySelectorAll('img[data-site]').forEach(function (im) { var s = siteSrc(im.getAttribute('data-site')); if (im.getAttribute('src') !== s) im.setAttribute('src', s); });
+      pre.classList.add('pre--kept');
+      parts = (raw.slice(0, hs) + raw.slice(he + 10)).split(/(?=<section )/); chunked = !location.hash;
+      if (!chunked) pre.insertAdjacentHTML('afterend', expand(parts.join('')));
+    } else {
+      main.innerHTML = expand(raw);
+    }
     d.querySelector('.brand small').textContent = L.ui.kicker;
     d.querySelector('.brand b').textContent = L.ui.brand;
     d.querySelector('.skip').textContent = L.ui.skip;
@@ -66,8 +79,20 @@
     d.querySelector('.theme').setAttribute('aria-label', theme === 'dark' ? L.ui.toLight : L.ui.toDark);
     d.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     d.querySelector('.seg').setAttribute('aria-label', L.ui.language);
-    buildNav(); sliders(); reveal(); embed(); counters();
+    function finish() { buildNav(); sliders(); reveal(); embed(); counters(); }
     root.classList.add('ready');
+    if (parts && chunked) {
+      // one chapter per step, so the phone never freezes while the long page is built
+      var i = 0;
+      (function step() {
+        main.insertAdjacentHTML('beforeend', expand(parts[i++]));
+        if (i < parts.length) setTimeout(step, 0); else {
+          // the finishing touches, also one small step at a time
+          var jobs = [buildNav, sliders, reveal, embed, counters];
+          (function job() { jobs.shift()(); if (jobs.length) setTimeout(job, 0); })();
+        }
+      })();
+    } else finish();
   }
 
   // chapter navigation from the h2s
@@ -172,8 +197,18 @@
     });
   });
 
-  load(lang, function () {
+  function fonts() {
+    if (d.querySelector('link[href="fonts.css"]:not([media])')) return;
+    var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'fonts.css'; d.head.appendChild(l);
+  }
+  function afterPaint(fn) {
+    // the opening section is already in the page: let the phone show it first, then build the rest
+    if (!d.querySelector('.pre') || location.hash) { fonts(); return fn(); }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { fonts(); setTimeout(fn, 150); }); });
+  }
+  load(lang, function () { afterPaint(start); });
+  function start() {
     render();
     if (location.hash) { var t = d.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 60); }
-  });
+  }
 })();

@@ -40,7 +40,7 @@ a:hover { color: var(--green); }
 .brand img { width: 40px; height: 40px; border-radius: 10px; }
 html:not(.ready) #main > :not(noscript):not(.pre) { visibility: hidden; }
 .pre { display: none; }
-html[lang=ka]:not(.ready) .pre[data-l=ka], html[lang=en]:not(.ready) .pre[data-l=en], html[lang=ru]:not(.ready) .pre[data-l=ru] { display: block; }
+html[lang=ka] .pre[data-l=ka], html[lang=en] .pre[data-l=en], html[lang=ru] .pre[data-l=ru], .pre--kept { display: block; }
 /* only lay out chapters near the screen: big speed-up on phones */
 #main > .ch ~ .ch { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 .brand small { display: block; font: 500 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
