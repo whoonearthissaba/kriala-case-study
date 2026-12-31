@@ -62,6 +62,7 @@
     d.querySelector('.brand b').textContent = L.ui.brand;
     d.querySelector('.skip').textContent = L.ui.skip;
     d.querySelector('.chnav > button .lbl').textContent = L.ui.chapters;
+    d.querySelector('.chnav > button').setAttribute('aria-label', L.ui.chapters);
     d.querySelector('.theme').setAttribute('aria-label', theme === 'dark' ? L.ui.toLight : L.ui.toDark);
     d.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     d.querySelector('.seg').setAttribute('aria-label', L.ui.language);

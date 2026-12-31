@@ -275,20 +275,20 @@ body: `
   <div class="ch__head"><div class="ch__no" aria-hidden="true">07</div><div><p class="eyebrow">The website</p><h2>Fourteen rounds, from first draft to live</h2></div></div>
   <div class="cols--wide cols">
    <ol class="tl">
-    <li><time>16 Dec</time><h4>v1 · first draft from the brief</h4><p>A green eco palette straight from the brief, plus the main sections.</p></li>
-    <li><time>16 Dec</time><h4>v2 · dark ink and brass</h4><p>“I don't like the colours and branding”: rejected. I wanted it to feel premium in a lighter way.</p></li>
-    <li><time>16 Dec</time><h4>v3 · Hometress as the reference</h4><p>I found Hometress and said: like this. A drawn house where you add rooms, green and sky blue, no login, a “Book now” that goes straight to a call or WhatsApp.</p></li>
-    <li><time>16 Dec</time><h4>v4 · the Kriala palette</h4><p>Midnight, Kriala green and linen, with Fraunces, DM Sans and IBM Plex Mono.</p></li>
-    <li><time>16 Dec</time><h4>v5 · “it seems like an AI site”</h4><p>Only hand drawings everywhere: a more painted house and drawn before/after scenes.</p></li>
-    <li><time>16 Dec</time><h4>v6 · everything on one screen</h4><p>The hero fits one screen, the arrow at the top right was fixed, and more rooms can be clicked.</p></li><li><time>17 Dec</time><h4>The logo</h4><p>Logo idea #3 chosen: “3 is better”.</p></li>
-    <li><time>20 Dec</time><h4>v7 · 10 rooms, a 5-step booking</h4><p>Bathroom, living room, kitchen, bedrooms… Late time slots, filters, and animated steps that always start at the top.</p></li>
-    <li><time>20 Dec</time><h4>v8 · leads Sheet and social kit</h4><p>Every booking lands in a Google Sheet. I wrote the bios and covers.</p></li>
-    <li><time>20 Dec</time><h4>v9 · apartment, house, office</h4><p>A switch between three drawn buildings, lawn mowing as a service, a curtain with birds between pages, and cute error states.</p></li>
-    <li><time>20 Dec</time><h4>v10 · no more “dark soviet style”</h4><p>The apartment and office were redrawn in the house's friendly style, with detailed rooms inside.</p></li>
-    <li><time>21 Dec</time><h4>v11 · dark mode, /en and /ru, full QA</h4><p>A complete dark theme, separate language addresses, and the first full audit.</p></li>
-    <li><time>21 Dec</time><h4>v12–v14 · sun/moon switch, language cloud, night lights</h4><p>A sun and moon toggle, a storybook curtain, a little cloud with a bird when you change language, and window lights that turn on at night with the same lamps by day.</p></li>
-    <li><time>21 Dec</time><h4>Live on krialagroup.online</h4><p>Cloudflare, plus a copy on GitHub Pages for Russia. A friend in Russia opened it.</p></li>
-    <li><time>22–31 Dec</time><h4>After launch</h4><p>Required email and real-number checks, branded emails, phone speed, contacts, 24/7, CRM, search engines, calculator v2, spacing pass, and a full speed and accessibility round.</p></li>
+    <li><time>16 Dec</time><h3>v1 · first draft from the brief</h3><p>A green eco palette straight from the brief, plus the main sections.</p></li>
+    <li><time>16 Dec</time><h3>v2 · dark ink and brass</h3><p>“I don't like the colours and branding”: rejected. I wanted it to feel premium in a lighter way.</p></li>
+    <li><time>16 Dec</time><h3>v3 · Hometress as the reference</h3><p>I found Hometress and said: like this. A drawn house where you add rooms, green and sky blue, no login, a “Book now” that goes straight to a call or WhatsApp.</p></li>
+    <li><time>16 Dec</time><h3>v4 · the Kriala palette</h3><p>Midnight, Kriala green and linen, with Fraunces, DM Sans and IBM Plex Mono.</p></li>
+    <li><time>16 Dec</time><h3>v5 · “it seems like an AI site”</h3><p>Only hand drawings everywhere: a more painted house and drawn before/after scenes.</p></li>
+    <li><time>16 Dec</time><h3>v6 · everything on one screen</h3><p>The hero fits one screen, the arrow at the top right was fixed, and more rooms can be clicked.</p></li><li><time>17 Dec</time><h3>The logo</h3><p>Logo idea #3 chosen: “3 is better”.</p></li>
+    <li><time>20 Dec</time><h3>v7 · 10 rooms, a 5-step booking</h3><p>Bathroom, living room, kitchen, bedrooms… Late time slots, filters, and animated steps that always start at the top.</p></li>
+    <li><time>20 Dec</time><h3>v8 · leads Sheet and social kit</h3><p>Every booking lands in a Google Sheet. I wrote the bios and covers.</p></li>
+    <li><time>20 Dec</time><h3>v9 · apartment, house, office</h3><p>A switch between three drawn buildings, lawn mowing as a service, a curtain with birds between pages, and cute error states.</p></li>
+    <li><time>20 Dec</time><h3>v10 · no more “dark soviet style”</h3><p>The apartment and office were redrawn in the house's friendly style, with detailed rooms inside.</p></li>
+    <li><time>21 Dec</time><h3>v11 · dark mode, /en and /ru, full QA</h3><p>A complete dark theme, separate language addresses, and the first full audit.</p></li>
+    <li><time>21 Dec</time><h3>v12–v14 · sun/moon switch, language cloud, night lights</h3><p>A sun and moon toggle, a storybook curtain, a little cloud with a bird when you change language, and window lights that turn on at night with the same lamps by day.</p></li>
+    <li><time>21 Dec</time><h3>Live on krialagroup.online</h3><p>Cloudflare, plus a copy on GitHub Pages for Russia. A friend in Russia opened it.</p></li>
+    <li><time>22–31 Dec</time><h3>After launch</h3><p>Required email and real-number checks, branded emails, phone speed, contacts, 24/7, CRM, search engines, calculator v2, spacing pass, and a full speed and accessibility round.</p></li>
    </ol>
    <div>
     <div class="device" data-embed>
