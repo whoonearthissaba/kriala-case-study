@@ -53,7 +53,7 @@ html:not(.ready) #main > :not(noscript) { visibility: hidden; }
 .seg button { border: 0; background: transparent; min-height: 38px; min-width: 44px; padding: 0 10px; font-size: 14px; font-weight: 600; position: relative; }
 .seg button::after { content: ''; position: absolute; inset: -3px 0; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.theme { width: 44px; padding: 0; display: grid; place-items: center; }
+.theme { width: 44px; flex: 0 0 44px; padding: 0; display: grid; place-items: center; }
 .theme svg { width: 20px; height: 20px; }
 html[data-theme="dark"] .theme .sun, html:not([data-theme="dark"]) .theme .moon { display: none; }
 .progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--green), var(--mist)); z-index: 60; }
@@ -216,7 +216,7 @@ html.js [data-rv].in { opacity: 1; transform: none; }
 
 /* responsive */
 @media (max-width: 1000px) {
-  .hero__grid, .cols, .cols--wide { grid-template-columns: 1fr; }
+  .hero__grid, .cols, .cols--wide { grid-template-columns: minmax(0, 1fr); }
   .cols--3 { grid-template-columns: 1fr 1fr; }
   .meta { grid-template-columns: 1fr 1fr; }
   .hero__art .float { left: auto; right: 4%; }
@@ -225,14 +225,16 @@ html.js [data-rv].in { opacity: 1; transform: none; }
   body { font-size: 16px; }
   .ch__head { grid-template-columns: 1fr; gap: 4px; }
   .ch__no { font-size: 44px; }
-  .cols--3 { grid-template-columns: 1fr; }
+  .cols--3 { grid-template-columns: minmax(0, 1fr); }
   .meta { grid-template-columns: 1fr; }
   .top__in { gap: 8px; }
   .brand small { display: none; }
   .chnav > button .lbl { display: none; }
   .hero__art .float { width: 42%; bottom: -14%; }
 }
-@media (max-width: 380px) { .brand b { font-size: 13px; } .seg button { min-width: 38px; padding: 0 6px; } }
+.chnav, .seg { flex-shrink: 0; }
+@media (max-width: 420px) { .brand > span { display: none; } .chnav > button { width: 44px; padding: 0; justify-content: center; } }
+@media (max-width: 380px) { .top__in { gap: 6px; } .top .wrap { width: calc(100% - 24px); } .seg button { min-width: 38px; padding: 0 6px; } }
 
 /* print / PDF: light, no chrome, cards never cut */
 @media print {
